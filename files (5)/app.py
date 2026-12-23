@@ -22,13 +22,11 @@ except ImportError:
 
 sys.path.insert(0, os.path.dirname(__file__))
 from legal_engine import classifier, LEGAL_CATEGORIES
+import tempfile
+from pathlib import Path
 
-BASE_DIR   = Path(__file__).parent
-UPLOAD_DIR = BASE_DIR / "uploads"
-STATIC_DIR = BASE_DIR / "static"
-UPLOAD_DIR.mkdir(exist_ok=True)
-STATIC_DIR.mkdir(exist_ok=True)
-
+UPLOAD_DIR = Path(tempfile.gettempdir()) / "uploads"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 app = Flask(__name__, static_folder=str(STATIC_DIR))
 app.config["MAX_CONTENT_LENGTH"] = 30 * 1024 * 1024
 ALLOWED_EXT = {".pdf", ".txt"}
