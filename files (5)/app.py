@@ -27,6 +27,7 @@ from pathlib import Path
 
 UPLOAD_DIR = Path(tempfile.gettempdir()) / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+STATIC_DIR = Path(__file__).resolve().parent
 app = Flask(__name__, static_folder=str(STATIC_DIR))
 app.config["MAX_CONTENT_LENGTH"] = 30 * 1024 * 1024
 ALLOWED_EXT = {".pdf", ".txt"}
